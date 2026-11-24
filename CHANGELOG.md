@@ -2,6 +2,25 @@
 
 All notable changes to the Paxos Go SDK are documented here.
 
+## 0.1.2 - 2026-11-24
+
+### API changes
+
+#### Breaking changes
+
+- `CreateIdentity`, `GetIdentity`, `ListIdentities`, `UpdateIdentity`: the response property `institution_details.business_address.province` became optional.
+- `CreateIdentity`, `GetIdentity`, `ListIdentities`, `UpdateIdentity`: the response property `institution_details.incorporation_address.province` became optional.
+- `CreateIdentity`, `GetIdentity`, `ListIdentities`, `UpdateIdentity`: the response property `person_details.address.province` became optional.
+- `CreateTaxDocumentation`, `GetTaxDocumentation`: the response property `tax_documentation.w_8ben.mailing_address.province` became optional.
+- `CreateTaxDocumentation`, `GetTaxDocumentation`: the response property `tax_documentation.w_8ben.permanent_address.province` became optional.
+- `CreateTaxDocumentation`, `GetTaxDocumentation`: the response property `tax_documentation.w_8ben_e.mailing_address.province` became optional.
+- `CreateTaxDocumentation`, `GetTaxDocumentation`: the response property `tax_documentation.w_8ben_e.permanent_address.province` became optional.
+- `CreateTaxDocumentation`, `GetTaxDocumentation`: the response property `tax_documentation.w_9.address.province` became optional.
+
+#### New and changed
+
+- Added `ListProfileBalanceTypes` (`GET /profiles/balance-types`).
+
 ## 0.1.1 - 2026-11-18
 
 ### API changes

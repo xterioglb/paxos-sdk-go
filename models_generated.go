@@ -2344,8 +2344,18 @@ type BalanceTypeAmount struct {
 	// Amount The asset balance of this balance type.
 	Amount Decimal `json:"amount"`
 
-	// BalanceType The uppercase balance type name, for example `STAKED`.
+	// BalanceType The uppercase balance type name, for example `AVAILABLE`.
 	BalanceType string `json:"balance_type"`
+}
+
+// BalanceTypeDefinition A BalanceTypeDefinition describes a value accepted by the `balance_types` parameter of List Profile Balances and Get Profile
+// Balance.
+type BalanceTypeDefinition struct {
+	// Description The meaning of the balance type.
+	Description string `json:"description"`
+
+	// Name The uppercase balance type name, for example `AVAILABLE`.
+	Name string `json:"name"`
 }
 
 // BatchCreateAttributionAddressInput defines model for BatchCreateAttributionAddressInput.
@@ -4359,7 +4369,9 @@ type IdentityMailingAddress struct {
 	Address2 *string `json:"address2,omitempty"`
 	City     string  `json:"city"`
 	Country  string  `json:"country"`
-	Province string  `json:"province"`
+
+	// Province Required for addresses in the United States (USA) and Brazil (BRA). Optional for other countries.
+	Province *string `json:"province,omitempty"`
 
 	// ZipCode Required for countries that have postal or zip codes.
 	ZipCode *string `json:"zip_code,omitempty"`
@@ -4933,6 +4945,13 @@ type ListPricesResponse struct {
 	raw string
 
 	Items []Pricing `json:"items,omitempty"`
+}
+
+// ListProfileBalanceTypesResponse defines model for ListProfileBalanceTypesResponse.
+type ListProfileBalanceTypesResponse struct {
+	raw string
+
+	Items []BalanceTypeDefinition `json:"items"`
 }
 
 // ListProfileBalancesResponse defines model for ListProfileBalancesResponse.
@@ -8942,6 +8961,12 @@ func (x *ListMarketsResponse) setRawJSON(s string) { x.raw = s }
 func (x ListPricesResponse) RawJSON() json.RawMessage { return rawJSONBytes(x.raw) }
 
 func (x *ListPricesResponse) setRawJSON(s string) { x.raw = s }
+
+// RawJSON returns the JSON of this object exactly as it appeared in the response, or nil if the
+// value was not decoded from a response.
+func (x ListProfileBalanceTypesResponse) RawJSON() json.RawMessage { return rawJSONBytes(x.raw) }
+
+func (x *ListProfileBalanceTypesResponse) setRawJSON(s string) { x.raw = s }
 
 // RawJSON returns the JSON of this object exactly as it appeared in the response, or nil if the
 // value was not decoded from a response.

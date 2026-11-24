@@ -34,6 +34,13 @@ func (s *ProfilesService) CreateProfile(ctx context.Context, body *CreateProfile
 	return postTyped[Profile](s.client, ctx, "/profiles", body, opts...)
 }
 
+// ListProfileBalanceTypes list Profile Balance Types
+//
+// Requires scope: funding:read_profile
+func (s *ProfilesService) ListProfileBalanceTypes(ctx context.Context, opts ...RequestOption) (*ListProfileBalanceTypesResponse, error) {
+	return getTyped[ListProfileBalanceTypesResponse](s.client, ctx, "/profiles/balance-types", opts...)
+}
+
 // GetProfile get Profile
 //
 // Requires scope: funding:read_profile
